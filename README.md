@@ -92,7 +92,7 @@ Assets/
   Tests/PlayMode/       Real scene, controls, every win and reel alignment
   WebGLTemplates/       Branded responsive browser shell
 Build/WebGL/            Playable Unity output, intentionally tracked
-Documentation/          Design, test evidence, submission and interview notes
+Documentation/          Architecture, test results and bonus rules
 Packages/               Dependency manifest and lock file
 ProjectSettings/        Complete Unity project configuration
 Tools/                  Local server, build and test scripts
@@ -121,6 +121,6 @@ The UI retains the supplied pixel-art cabinet and symbols, with a restrained pur
 
 ## Submission and attribution
 
-See [SUBMISSION.md](Documentation/SUBMISSION.md) for public GitHub upload steps that preserve the existing history, and [INTERVIEW_GUIDE.md](Documentation/INTERVIEW_GUIDE.md) to understand and demonstrate the implementation.
+See [Architecture](Documentation/ARCHITECTURE.md) for the component design and [Testing](Documentation/TESTING.md) for verification results.
 
 Artwork and the reference GIF were supplied with the assignment; see [ASSET_CREDITS.md](Documentation/ASSET_CREDITS.md). The original artwork is not relicensed by this project. No real-money, account, payment, analytics or network gameplay system is included.
