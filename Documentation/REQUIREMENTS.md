@@ -6,7 +6,7 @@ Source: supplied Unity Slot Game Assignment PDF (five pages), reviewed 14 Decemb
 - [x] Playable Unity slot machine using supplied artwork.
 - [x] Win only when all three evaluated slots match.
 - [x] Smooth reel animation and exact symbol alignment.
-- [x] Independent, uniform RNG outcomes; presentation cannot alter results.
+- [x] Fixed weighted RNG with independent turns. Animation cannot alter results.
 - [x] Clear payout table and simulated credits.
 - [x] Meaningful OOP classes, comments for non-obvious logic.
 - [x] Separate art, audio, scripts, prefabs, scenes, settings and tests.

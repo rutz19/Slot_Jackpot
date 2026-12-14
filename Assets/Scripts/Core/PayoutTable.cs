@@ -6,7 +6,7 @@ namespace Jackpot.Core
     {
         public const int SymbolCount = 4;
         private readonly int[] multipliers;
-        public PayoutTable(int seven = 25, int cherry = 6, int bell = 10, int bar = 15)
+        public PayoutTable(int seven = 12, int cherry = 4, int bell = 5, int bar = 6)
         {
             multipliers = new[] { seven, cherry, bell, bar };
             foreach (int value in multipliers)

@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &468479233
+--- !u!1 &470677133
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,10 +127,77 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 468479237}
-  - component: {fileID: 468479236}
-  - component: {fileID: 468479235}
-  - component: {fileID: 468479234}
+  - component: {fileID: 470677136}
+  - component: {fileID: 470677135}
+  - component: {fileID: 470677134}
+  m_Layer: 0
+  m_Name: EventSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &470677134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 470677133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f231c4fb786f3946a6b90b886c48677, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.StandaloneInputModule
+  m_SendPointerHoverToParent: 1
+  m_HorizontalAxis: Horizontal
+  m_VerticalAxis: Vertical
+  m_SubmitButton: Submit
+  m_CancelButton: Cancel
+  m_InputActionsPerSecond: 10
+  m_RepeatDelay: 0.5
+--- !u!114 &470677135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 470677133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventSystem
+  m_FirstSelected: {fileID: 0}
+  m_sendNavigationEvents: 1
+  m_DragThreshold: 10
+--- !u!4 &470677136
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 470677133}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &789661800
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 789661804}
+  - component: {fileID: 789661803}
+  - component: {fileID: 789661802}
+  - component: {fileID: 789661801}
   m_Layer: 0
   m_Name: Game Systems
   m_TagString: Untagged
@@ -138,13 +205,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &468479234
+--- !u!114 &789661801
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 468479233}
+  m_GameObject: {fileID: 789661800}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: af24dcdcf7a031042a740e2690b335d3, type: 3}
@@ -152,36 +219,36 @@ MonoBehaviour:
   m_EditorClassIdentifier: Jackpot.Runtime::Jackpot.Gameplay.SlotMachineManager
   configuration: {fileID: 11400000, guid: 3c7602f1536d0ba4db37d48020b53e93, type: 2}
   reels:
-  - {fileID: 8782049241513652989}
-  - {fileID: 8782049241513652988}
-  - {fileID: 8782049241513652987}
-  view: {fileID: 8782049241513652986}
-  audioPlayer: {fileID: 468479235}
---- !u!114 &468479235
+  - {fileID: 7304478008706998096}
+  - {fileID: 7304478008706998095}
+  - {fileID: 7304478008706998094}
+  view: {fileID: 7304478008706998093}
+  audioPlayer: {fileID: 789661802}
+--- !u!114 &789661802
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 468479233}
+  m_GameObject: {fileID: 789661800}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cd824f4c0e5de044ea7d9de59a4003a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Jackpot.Runtime::Jackpot.Audio.SlotAudio
-  source: {fileID: 468479236}
+  source: {fileID: 789661803}
   spin: {fileID: 8300000, guid: 76d3f000b1549244cb66b2ba746dbe86, type: 3}
   stop: {fileID: 8300000, guid: 5068c5e18d78d58498982cfeddc2a2f2, type: 3}
   win: {fileID: 8300000, guid: 189a53295e2710644ba42b591e98a03f, type: 3}
   jackpot: {fileID: 8300000, guid: 53547e2f14901ad4ca8389b9bb6b667a, type: 3}
   click: {fileID: 8300000, guid: d9017632d857dba459ddb491975ca80f, type: 3}
---- !u!82 &468479236
+--- !u!82 &789661803
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 468479233}
+  m_GameObject: {fileID: 789661800}
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
@@ -272,13 +339,13 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!4 &468479237
+--- !u!4 &789661804
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 468479233}
+  m_GameObject: {fileID: 789661800}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -287,7 +354,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &834067606
+--- !u!1 &1305859092
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -295,76 +362,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 834067609}
-  - component: {fileID: 834067608}
-  - component: {fileID: 834067607}
-  m_Layer: 0
-  m_Name: EventSystem
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &834067607
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 834067606}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f231c4fb786f3946a6b90b886c48677, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.StandaloneInputModule
-  m_SendPointerHoverToParent: 1
-  m_HorizontalAxis: Horizontal
-  m_VerticalAxis: Vertical
-  m_SubmitButton: Submit
-  m_CancelButton: Cancel
-  m_InputActionsPerSecond: 10
-  m_RepeatDelay: 0.5
---- !u!114 &834067608
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 834067606}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventSystem
-  m_FirstSelected: {fileID: 0}
-  m_sendNavigationEvents: 1
-  m_DragThreshold: 10
---- !u!4 &834067609
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 834067606}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1307798240
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1307798243}
-  - component: {fileID: 1307798242}
-  - component: {fileID: 1307798241}
+  - component: {fileID: 1305859095}
+  - component: {fileID: 1305859094}
+  - component: {fileID: 1305859093}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -372,21 +372,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &1307798241
+--- !u!81 &1305859093
 AudioListener:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1307798240}
+  m_GameObject: {fileID: 1305859092}
   m_Enabled: 1
---- !u!20 &1307798242
+--- !u!20 &1305859094
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1307798240}
+  m_GameObject: {fileID: 1305859092}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
@@ -431,13 +431,13 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!4 &1307798243
+--- !u!4 &1305859095
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1307798240}
+  m_GameObject: {fileID: 1305859092}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -10}
@@ -446,7 +446,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &8782049241513652985
+--- !u!1001 &7304478008706998092
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -543,10 +543,10 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e58f9439d725ff34f909b48decd6bf5b, type: 3}
---- !u!114 &8782049241513652986 stripped
+--- !u!114 &7304478008706998093 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 169139973210930221, guid: e58f9439d725ff34f909b48decd6bf5b, type: 3}
-  m_PrefabInstance: {fileID: 8782049241513652985}
+  m_PrefabInstance: {fileID: 7304478008706998092}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -554,10 +554,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c497ef3bc1c9204a96a7506d8854fa0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Jackpot.Runtime::Jackpot.UI.SlotView
---- !u!114 &8782049241513652987 stripped
+--- !u!114 &7304478008706998094 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1644760880552139298, guid: e58f9439d725ff34f909b48decd6bf5b, type: 3}
-  m_PrefabInstance: {fileID: 8782049241513652985}
+  m_PrefabInstance: {fileID: 7304478008706998092}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -565,10 +565,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1a05e4b3f2cbd1488c043bd7429848b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Jackpot.Runtime::Jackpot.Reels.ReelController
---- !u!114 &8782049241513652988 stripped
+--- !u!114 &7304478008706998095 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1322951052409269904, guid: e58f9439d725ff34f909b48decd6bf5b, type: 3}
-  m_PrefabInstance: {fileID: 8782049241513652985}
+  m_PrefabInstance: {fileID: 7304478008706998092}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -576,10 +576,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1a05e4b3f2cbd1488c043bd7429848b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Jackpot.Runtime::Jackpot.Reels.ReelController
---- !u!114 &8782049241513652989 stripped
+--- !u!114 &7304478008706998096 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3089683119506905985, guid: e58f9439d725ff34f909b48decd6bf5b, type: 3}
-  m_PrefabInstance: {fileID: 8782049241513652985}
+  m_PrefabInstance: {fileID: 7304478008706998092}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -591,7 +591,7 @@ MonoBehaviour:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1307798243}
-  - {fileID: 834067609}
-  - {fileID: 8782049241513652985}
-  - {fileID: 468479237}
+  - {fileID: 1305859095}
+  - {fileID: 470677136}
+  - {fileID: 7304478008706998092}
+  - {fileID: 789661804}

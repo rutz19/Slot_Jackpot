@@ -23,6 +23,18 @@ namespace Jackpot.Editor
         private static Transform design;
         private const string ScenePath = "Assets/Scenes/MainGame.unity";
 
+        [MenuItem("Jackpot/Preview Cherry Bonus (resets session)")]
+        public static void PreviewBonus()
+        {
+            var manager = UnityEngine.Object.FindAnyObjectByType<SlotMachineManager>();
+            if (!Application.isPlaying || !manager || manager.IsBusy)
+            {
+                Debug.LogWarning("Open MainGame in Play mode and wait for idle reels.");
+                return;
+            }
+            manager.PreviewCherryBonus();
+        }
+
         [MenuItem("Jackpot/Recreate Scene and Prefabs")]
         public static void CreateProject()
         {
@@ -102,7 +114,7 @@ namespace Jackpot.Editor
                 Label($"Symbol {i+1} name",paytable,-14,y,174,26,names[i],15,White,TextAnchor.MiddleLeft,true);
                 view.payoutTexts[i]=Label($"Symbol {i+1} payout",paytable,128,y,58,30,"",24,Gold,TextAnchor.MiddleRight,true);
             }
-            Label("Payout note",paytable,0,172,320,54,"Payout = bet x multiplier\nAll four symbols have equal odds.",15,Muted,TextAnchor.MiddleLeft);
+            Label("Payout note",paytable,0,172,320,54,"Payout = bet x multiplier\n1 in 8 chance of a match.",15,Muted,TextAnchor.MiddleLeft);
             var bonus=Image("Cherry bonus",design,380,231,380,128,Hex("831F52")).transform;
             Image("Bonus cherries",bonus,-140,-15,68,68,Color.white,config.symbols[1]);
             view.bonusTitle=Label("Bonus heading",bonus,39,-34,260,32,"CHERRY BONUS",21,Gold,TextAnchor.MiddleLeft,true);

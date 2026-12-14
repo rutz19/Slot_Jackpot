@@ -38,6 +38,29 @@ namespace Jackpot.Gameplay
             view.SetPayoutTable(configuration.CreatePayoutTable());
             ResetSession();
         }
+#if UNITY_EDITOR
+        // Only the preview session's first three symbols are scripted.
+        private sealed class CherryPreview : IRandomSource
+        {
+            private int remaining = 3;
+            private readonly SystemRandomSource normal = new SystemRandomSource();
+            public int Next(int maximum)
+            {
+                if (remaining == 0) return normal.Next(maximum);
+                remaining--;
+                return (int)SymbolId.Cherry;
+            }
+        }
+
+        public void PreviewCherryBonus()
+        {
+            if (!Application.isPlaying || busy || session == null) return;
+            ResetSession();
+            session = new SlotSession(configuration.startingCredits, new CherryPreview(),
+                configuration.CreatePayoutTable());
+            RequestSpin();
+        }
+#endif
         private void Update()
         {
             // UI keyboard navigation remains native. Clear selection after shortcuts to avoid double submit.

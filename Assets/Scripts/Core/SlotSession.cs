@@ -31,8 +31,13 @@ namespace Jackpot.Core
             bool free = FreeSpins > 0;
             if (IsSpinning || (free ? bet != BonusBet : Wallet.Balance < bet)) return false;
             // Resolve all outcomes before charging: an invalid entropy source cannot lose credits.
-            var candidate = payouts.Evaluate((SymbolId)random.Next(PayoutTable.SymbolCount), (SymbolId)random.Next(PayoutTable.SymbolCount),
-                (SymbolId)random.Next(PayoutTable.SymbolCount), bet);
+            var left = (SymbolId)random.Next(PayoutTable.SymbolCount);
+            var center = (SymbolId)random.Next(PayoutTable.SymbolCount);
+            var right = (SymbolId)random.Next(PayoutTable.SymbolCount);
+            // One of 15 equally likely tickets selects a triple of the first symbol.
+            // The other 14 keep the independent draw. Hit rate = 1/15 + 14/15 * 1/16.
+            if (random.Next(15) == 14) center = right = left;
+            var candidate = payouts.Evaluate(left, center, right, bet);
             // Consume a turn only after the outcome has been validated.
             if (free) FreeSpins--;
             else if (!Wallet.TrySpend(bet)) return false;

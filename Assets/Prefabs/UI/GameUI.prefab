@@ -9990,7 +9990,7 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'Payout = bet x multiplier
 
-    All four symbols have equal odds.'
+    1 in 8 chance of a match.'
 --- !u!1 &7993042418357530024
 GameObject:
   m_ObjectHideFlags: 0

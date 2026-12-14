@@ -22,7 +22,11 @@ The complete build is committed at `Build/WebGL`. Serve this folder over HTTP; o
 
 ## Cherry Bonus
 
-Three cherries on a paid center line pay **6x** and unlock **three free spins**. The original bet stays locked. Press FREE SPIN or Space for each turn. Free turns pay the usual awards and cannot extend the round. [See the worked example and test demonstration](Documentation/CHERRY_BONUS.md).
+Three cherries on a paid center line pay **4x** and unlock **three free spins**. The original bet stays locked. Press FREE SPIN or Space for each turn. Free turns pay the usual awards and cannot extend the round. [See the worked example and test demonstration](Documentation/CHERRY_BONUS.md).
+
+At a bet of 10, starting from 1,000, three cherries leave 1,030 credits after the 10-credit cost and 40-credit award. The three free spins then cost zero. A confirmed reset clears unused turns.
+
+In Unity, open MainGame, press Play and choose **Jackpot > Preview Cherry Bonus (resets session)** when idle. This resets practice credits and scripts one triple cherry. Subsequent spins use normal odds. This preview is excluded from WebGL.
 
 ## Controls and rules
 
@@ -37,12 +41,12 @@ Only the middle horizontal line pays. Neighbor symbols are decorative. A paid sp
 
 | Three matching center symbols | Gross payout |
 | --- | ---: |
-| Sevens | 25 x bet |
-| Cherries | 6 x bet |
-| Bells | 10 x bet |
-| Bars | 15 x bet |
+| Sevens | 12 x bet |
+| Cherries | 4 x bet |
+| Bells | 5 x bet |
+| Bars | 6 x bet |
 
-Every symbol has an independent 1/4 chance on each reel. There are 64 equally likely outcomes and 4 winning combinations: a **6.25% win probability**. The default paytable's mathematical return is `(25 + 6 + 10 + 15) / 64 = 87.5%`. Including all free spins, the expected gross return is **91.60%**. This is a long-run model, not a promise for any session. There are no forced wins, adaptive odds, wild substitutions, or forced near misses. These are practice credits with no monetary value.
+Each spin has a **12.5% match chance**. Three independent symbol draws are followed by one draw from 15 tickets. Fourteen tickets keep the original symbols. One makes all three equal to the left symbol. Each reel still shows each symbol 25% of the time, but the reels are correlated. Each triple occurs with probability 1/32. Successive spins use the same fixed rule regardless of prior wins or losses. The base expected return is 27/32 (84.375%). Including all free turns gives (27/32) × (1 + 3/32) = **92.29%** of paid stakes on average. Results vary by session.
 
 ## Open and edit in Unity
 
@@ -94,11 +98,11 @@ Tools/                  Local server, build and test scripts
 
 ## Implementation approach
 
-The core rules are plain C# without Unity dependencies. `SlotSession` owns a spin transaction: resolve three independent results, reserve the bet or consume a free turn once, then settle once. It blocks concurrent spins and duplicate payouts. `IRandomSource` allows fixed outcomes in tests without putting a cheat/debug result selector into the release game.
+The core rules are plain C# without Unity dependencies. `SlotSession` owns a spin transaction: resolve the weighted line, reserve the bet or consume a free turn once, then settle once. It blocks concurrent spins and duplicate payouts. `IRandomSource` allows fixed outcomes in tests without putting a cheat/debug result selector into the release game.
 
 `SlotMachineManager` coordinates input and presentation. Each `ReelController` animates five pooled images under a mask, using quintic easing and staggered stop times. The final position is explicitly snapped to exact coordinates. The result is determined before animation, so animation frame rate cannot influence winnings. `SlotView` displays state; `SlotAudio` handles sound; `SlotConfiguration` stores Inspector-editable tuning.
 
-The RNG is a session-scoped `System.Random` used only for game outcomes. It is suitable for a simulated assignment, not cryptographically secure or certified for real-money gambling. Decorative animation does not consume its stream. The uniform distribution is explicit and the payout math is documented.
+The RNG is a session-scoped `System.Random` used only for game outcomes. It is suitable for a simulated assignment, not cryptographically secure or certified for real-money gambling. Decorative animation does not consume its stream. The fixed weighting is explicit and the payout math is documented.
 
 The UI retains the supplied pixel-art cabinet and symbols, with a restrained purple/gold frame, persistent paytable, readable credit/bet/win values, clear disabled states and reset confirmation. Unity's built-in font avoids a separately licensed font dependency. No additional packages beyond Unity UI and testing are needed.
 

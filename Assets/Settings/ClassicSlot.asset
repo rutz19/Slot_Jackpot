@@ -19,9 +19,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 80a40e8c68a5f36458a4bf39fffb3c5e, type: 3}
   - {fileID: 21300000, guid: c3aa2c784ac1370468e3528e8731f551, type: 3}
   - {fileID: 21300000, guid: a47133eec124626459c5bead1c428f2f, type: 3}
-  sevenMultiplier: 25
-  cherryMultiplier: 6
-  bellMultiplier: 10
-  barMultiplier: 15
+  sevenMultiplier: 12
+  cherryMultiplier: 4
+  bellMultiplier: 5
+  barMultiplier: 6
   spinDuration: 2.1
   reelStopInterval: 0.35

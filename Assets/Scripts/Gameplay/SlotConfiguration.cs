@@ -10,10 +10,10 @@ namespace Jackpot.Gameplay
         public int[] bets = { 10, 25, 50, 100 };
         [Tooltip("Order: Seven, Cherry, Bell, Bar. Equal outcome probability for every symbol.")]
         public Sprite[] symbols = new Sprite[4];
-        [Min(1)] public int sevenMultiplier = 25;
-        [Min(1)] public int cherryMultiplier = 6;
-        [Min(1)] public int bellMultiplier = 10;
-        [Min(1)] public int barMultiplier = 15;
+        [Min(1)] public int sevenMultiplier = 12;
+        [Min(1)] public int cherryMultiplier = 4;
+        [Min(1)] public int bellMultiplier = 5;
+        [Min(1)] public int barMultiplier = 6;
         [Min(0.5f)] public float spinDuration = 2.1f;
         [Min(0.05f)] public float reelStopInterval = 0.35f;
         public PayoutTable CreatePayoutTable() => new PayoutTable(sevenMultiplier,cherryMultiplier,bellMultiplier,barMultiplier);

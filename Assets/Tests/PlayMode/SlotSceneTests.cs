@@ -71,16 +71,26 @@ namespace Jackpot.Tests
                     manager.ChangeBet(1);
                     Assert.AreEqual(10, manager.SelectedBet);
                     manager.RequestSpin();
-                    Assert.AreEqual(1050, manager.Session.Wallet.Balance);
+                    Assert.AreEqual(1030, manager.Session.Wallet.Balance);
                     yield return new WaitUntil(() => !manager.IsBusy);
                     Assert.AreEqual(2, manager.Session.FreeSpins);
-                    Assert.AreEqual(1110, manager.Session.Wallet.Balance);
+                    Assert.AreEqual(1070, manager.Session.Wallet.Balance);
                     manager.ResetSession();
                     Assert.AreEqual(0, manager.Session.FreeSpins);
                 }
             }
             LogAssert.NoUnexpectedReceived();
         }
+#if UNITY_EDITOR
+        [UnityTest] public IEnumerator EditorPreviewStartsAPlayableCherryRound()
+        {
+            manager.PreviewCherryBonus();
+            yield return new WaitUntil(() => !manager.IsBusy);
+            Assert.AreEqual(3, manager.Session.FreeSpins);
+            Assert.AreEqual(1030, manager.Session.Wallet.Balance);
+            Assert.AreEqual("FREE SPIN", view.spinLabel.text);
+        }
+#endif
         [UnityTest] public IEnumerator BetBoundsMuteAndResetRemainConsistent()
         {
             for(int i=0;i<10;i++) manager.ChangeBet(1);

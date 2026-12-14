@@ -16,7 +16,7 @@ Use this as a study guide. Explain the actual code in your own words, and be hon
 
 **How does the bonus work?** [Follow this example](CHERRY_BONUS.md). A paid triple cherry adds three turns at the triggering bet. Free turns can pay but cannot retrigger.
 
-**How are outcomes selected?** Three calls to one session-scoped System.Random wrapper, each with an exclusive upper bound of four. Each symbol has 1/4 probability. The animation never changes the result.
+**How are outcomes selected?** Each spin has a **12.5% match chance**. Three independent symbol draws are followed by one draw from 15 tickets. Fourteen tickets keep the original symbols. One makes all three equal to the left symbol. Each reel still shows each symbol 25% of the time, but the reels are correlated. Each triple occurs with probability 1/32. Successive spins use the same fixed rule regardless of prior wins or losses. The base expected return is 27/32 (84.375%). Including all free turns gives (27/32) × (1 + 3/32) = **92.29%** of paid stakes on average. Results vary by session.
 
 **How do payouts work?** PayoutTable checks equality of all three symbols. The winning multiplier times the selected bet is gross payout. SlotSession charges at begin and credits at settlement.
 
@@ -28,7 +28,7 @@ Use this as a study guide. Explain the actual code in your own words, and be hon
 
 **How do you test rare jackpots?** Inject a fixed RNG into the domain session in PlayMode tests. The release game has no force-win control. All four symbol wins are tested through real scene animation.
 
-**What does fairness mean here?** Independent uniform outcomes, explicit payouts and no adaptive odds. It does not mean every player profits. The default expected return is 87.5% per turn and 91.60% per paid stake including free turns. The win probability is 4/64.
+**What does fairness mean here?** The weighting is documented and fixed. Previous results do not change the next draw.
 
 **Why System.Random?** Adequate for a non-monetary simulation, easy to seed in tests. Real-money gambling would require a very different audited server-side system and cryptographic randomness.
 
