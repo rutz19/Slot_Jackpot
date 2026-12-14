@@ -5,65 +5,75 @@
     {
       "mode": "EditMode",
       "result": "Passed",
-      "total": 11,
-      "passed": 11,
+      "total": 13,
+      "passed": 13,
       "failed": 0,
-      "durationSeconds": 0.1921925,
+      "durationSeconds": 0.2359434,
       "tests": [
+        {
+          "name": "Jackpot.Tests.SlotRulesTests.ACherryPairNeverTriggersFreeSpins",
+          "result": "Passed",
+          "durationSeconds": 0.023077
+        },
         {
           "name": "Jackpot.Tests.SlotRulesTests.All64CombinationsHaveExactlyFourWinsAndExpectedReturn",
           "result": "Passed",
-          "durationSeconds": 0.021177
+          "durationSeconds": 0.004614
         },
         {
           "name": "Jackpot.Tests.SlotRulesTests.BetIsChargedOnceAndPayoutSettledOnce",
           "result": "Passed",
-          "durationSeconds": 0.00557
+          "durationSeconds": 0.005602
+        },
+        {
+          "name": "Jackpot.Tests.SlotRulesTests.CherryRoundLocksStakeAndEndsAfterThreeFreeWins",
+          "result": "Passed",
+          "durationSeconds": 0.000923
         },
         {
           "name": "Jackpot.Tests.SlotRulesTests.DeterministicMillionSpinSampleHasReasonableUniformDistribution",
           "result": "Passed",
-          "durationSeconds": 0.041647
+          "durationSeconds": 0.042709
         },
         {
           "name": "Jackpot.Tests.SlotRulesTests.EveryPayoutUsesTheBet(Seven,25)",
           "result": "Passed",
-          "durationSeconds": 0.000497
+          "durationSeconds": 0.000841
         },
         {
           "name": "Jackpot.Tests.SlotRulesTests.EveryPayoutUsesTheBet(Cherry,6)",
           "result": "Passed",
-          "durationSeconds": 0.000116
+          "durationSeconds": 0.000333
         },
         {
           "name": "Jackpot.Tests.SlotRulesTests.EveryPayoutUsesTheBet(Bell,10)",
           "result": "Passed",
-          "durationSeconds": 0.000104
+          "durationSeconds": 0.000173
         },
         {
           "name": "Jackpot.Tests.SlotRulesTests.EveryPayoutUsesTheBet(Bar,15)",
           "result": "Passed",
-          "durationSeconds": 0.000106
+          "durationSeconds": 0.000153
         },
         {
           "name": "Jackpot.Tests.SlotRulesTests.ExactBalanceCanSpinAndLossCanReachZero",
           "result": "Passed",
-          "durationSeconds": 0.000808
+          "durationSeconds": 0.000698
         },
         {
           "name": "Jackpot.Tests.SlotRulesTests.InsufficientFundsDoNotStartOrDeduct",
           "result": "Passed",
-          "durationSeconds": 0.000221
+          "durationSeconds": 0.000331
         },
         {
           "name": "Jackpot.Tests.SlotRulesTests.InvalidValuesAreRejected",
           "result": "Passed",
-          "durationSeconds": 0.001047
+          "durationSeconds": 0.001543
         },
         {
           "name": "Jackpot.Tests.SlotRulesTests.SeededGeneratorIsRepeatableAndInRange",
           "result": "Passed",
-          "durationSeconds": 0.074795
+          "durationSeconds": 0.102696
         }
       ]
     },
@@ -73,22 +83,22 @@
       "total": 3,
       "passed": 3,
       "failed": 0,
-      "durationSeconds": 11.773326,
+      "durationSeconds": 14.5824882,
       "tests": [
         {
           "name": "Jackpot.Tests.SlotSceneTests.AllSymbolsLandExactlyAndPayWithLockedControls",
           "result": "Passed",
-          "durationSeconds": 11.51421
+          "durationSeconds": 14.315664
         },
         {
           "name": "Jackpot.Tests.SlotSceneTests.BetBoundsMuteAndResetRemainConsistent",
           "result": "Passed",
-          "durationSeconds": 0.107745
+          "durationSeconds": 0.116005
         },
         {
           "name": "Jackpot.Tests.SlotSceneTests.SceneStartsAndResetCanBeCancelled",
           "result": "Passed",
-          "durationSeconds": 0.110613
+          "durationSeconds": 0.115565
         }
       ]
     }

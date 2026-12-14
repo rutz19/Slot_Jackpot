@@ -4,10 +4,13 @@ Environment: Windows, Unity 6000.7.0f1, WebGL Build Support. Date: 14 December 2
 
 ## Automated tests
 
-**11 EditMode tests passed, 0 failed. 3 PlayMode tests passed, 0 failed.**
+**13 EditMode tests passed, 0 failed. 3 PlayMode tests passed, 0 failed.**
 The portable per-test results are in `automated-test-results.json`.
 
-EditMode coverage:
+EditMode coverage
+
+- Three free turns after a paid cherry triple, no retrigger, original bet locked and paid deductions restored after the last turn.
+- A cherry pair gives no award.
 - Exhaustive evaluation of all 64 center-line combinations, exactly four wins.
 - Each symbol's payout scales with the bet.
 - Exact-balance spend, insufficient funds, invalid amounts and invalid symbols.
@@ -21,12 +24,13 @@ PlayMode coverage (actual MainGame scene):
 - All four winning outcomes through complete reel animation.
 - Disabled controls and domain guards during animation.
 - Exact center alignment and displayed result after settling.
+- A cherry win switches the button to FREE SPIN. A free winning spin credits the payout without a deduction. Reset clears the remaining turns.
 - Bet bounds; mute label and the AudioSource mute state.
 - Lever rotates while its pivot position and scale remain constant, then returns to rest.
 
 ## Build and browser
 
-Final browser verification is recorded below after the last build completes.
+Unity built the WebGL player successfully. The browser loaded Cherry Arcade over local HTTP. Increasing the bet to 25 and clicking Spin reduced the balance from 1,000 to 975. A loss left 975 credits. The moving lever, bonus panel, payout table, sound toggle and reset dialog were visible. Confirming reset restored 1,000 credits and the 10-credit bet. Space started a spin and reduced credits to 990. No browser console errors appeared during these checks. The cherry award was exercised in Unity PlayMode using controlled outcomes.
 
 ## Fixes found during verification
 

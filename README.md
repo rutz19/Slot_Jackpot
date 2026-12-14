@@ -1,4 +1,4 @@
-# Jackpot / Classic Reels
+# Cherry Arcade
 
 A three-reel Unity slot game built around the supplied purple cabinet and symbol artwork. Choose a bet, spin the reels, and match all three **center-line symbols** to win simulated credits.
 
@@ -20,6 +20,10 @@ Open **http://127.0.0.1:8080/** if the browser does not open automatically. If t
 
 The complete build is committed at `Build/WebGL`. Serve this folder over HTTP; opening `index.html` directly with `file://` is not supported. The build uses uncompressed files so a basic HTTP server works without custom compression headers. For public hosting, upload the **whole** `Build/WebGL` folder, retaining the nested `Build` directory. See [Unity's Web build documentation](https://docs.unity3d.com/6000.0/Documentation/Manual/webgl-building.html).
 
+## Cherry Bonus
+
+Three cherries on a paid center line pay **6x** and unlock **three free spins**. The original bet stays locked. Press FREE SPIN or Space for each turn. Free turns pay the usual awards and cannot extend the round. [See the worked example and test demonstration](Documentation/CHERRY_BONUS.md).
+
 ## Controls and rules
 
 - **SPIN** or **Space**: start one spin. Click inside the game before using the keyboard.
@@ -29,7 +33,7 @@ The complete build is committed at `Build/WebGL`. Serve this folder over HTTP; o
 - **Escape**: dismiss the reset dialog.
 - **FULLSCREEN**: enlarge the game using the browser player control.
 
-Only the middle horizontal line pays. Neighbor symbols are decorative. A spin deducts its bet immediately and adds any payout after all reels stop. Payouts include the gross return; net change is payout minus bet. With insufficient credits, lower the bet or start a new session. Balance and counters last for the current page session and reset on reload.
+Only the middle horizontal line pays. Neighbor symbols are decorative. A paid spin deducts its bet immediately and adds any payout after all reels stop. Payouts include the gross return; net change is payout minus bet. With insufficient credits, lower the bet or start a new session. Balance and counters last for the current page session and reset on reload.
 
 | Three matching center symbols | Gross payout |
 | --- | ---: |
@@ -38,7 +42,7 @@ Only the middle horizontal line pays. Neighbor symbols are decorative. A spin de
 | Bells | 10 x bet |
 | Bars | 15 x bet |
 
-Every symbol has an independent 1/4 chance on each reel. There are 64 equally likely outcomes and 4 winning combinations: a **6.25% win probability**. The default paytable's mathematical return is `(25 + 6 + 10 + 15) / 64 = 87.5%`. This is a long-run model, not a promise for any session. There are no forced wins, adaptive odds, wild substitutions, or forced near misses. These are practice credits with no monetary value.
+Every symbol has an independent 1/4 chance on each reel. There are 64 equally likely outcomes and 4 winning combinations: a **6.25% win probability**. The default paytable's mathematical return is `(25 + 6 + 10 + 15) / 64 = 87.5%`. Including all free spins, the expected gross return is **91.60%**. This is a long-run model, not a promise for any session. There are no forced wins, adaptive odds, wild substitutions, or forced near misses. These are practice credits with no monetary value.
 
 ## Open and edit in Unity
 
@@ -90,7 +94,7 @@ Tools/                  Local server, build and test scripts
 
 ## Implementation approach
 
-The core rules are plain C# without Unity dependencies. `SlotSession` owns a spin transaction: resolve three independent results, reserve the bet once, then settle once. It blocks concurrent spins and duplicate payouts. `IRandomSource` allows fixed outcomes in tests without putting a cheat/debug result selector into the release game.
+The core rules are plain C# without Unity dependencies. `SlotSession` owns a spin transaction: resolve three independent results, reserve the bet or consume a free turn once, then settle once. It blocks concurrent spins and duplicate payouts. `IRandomSource` allows fixed outcomes in tests without putting a cheat/debug result selector into the release game.
 
 `SlotMachineManager` coordinates input and presentation. Each `ReelController` animates five pooled images under a mask, using quintic easing and staggered stop times. The final position is explicitly snapped to exact coordinates. The result is determined before animation, so animation frame rate cannot influence winnings. `SlotView` displays state; `SlotAudio` handles sound; `SlotConfiguration` stores Inspector-editable tuning.
 
@@ -98,7 +102,9 @@ The RNG is a session-scoped `System.Random` used only for game outcomes. It is s
 
 The UI retains the supplied pixel-art cabinet and symbols, with a restrained purple/gold frame, persistent paytable, readable credit/bet/win values, clear disabled states and reset confirmation. Unity's built-in font avoids a separately licensed font dependency. No additional packages beyond Unity UI and testing are needed.
 
-## Optional polish
+## Bonus features and presentation
+
+- Cherry Bonus with three illuminated turn indicators and a locked bet.
 
 - A distinct sevens jackpot celebration and sound.
 - Original synthesized spin, reel-stop, button, win and jackpot effects; mute control.

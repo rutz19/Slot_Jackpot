@@ -6,7 +6,10 @@
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
-/[Bb]uild/
+/Build/*
+!/Build/WebGL/
+!/Build/build-summary.txt
+/TestResults/
 /[Bb]uilds/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/

@@ -1,0 +1,4 @@
+Unity 6000.7.0f1
+Result: Succeeded
+Bytes: 18816553
+Duration: 00:02:43.6003928

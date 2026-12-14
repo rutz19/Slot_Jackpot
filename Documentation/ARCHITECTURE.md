@@ -18,7 +18,7 @@
 
 `Input -> SlotMachineManager -> SlotSession.TryBeginSpin -> ReelController.SpinTo -> SlotSession.SettleSpin -> SlotView + SlotAudio`
 
-A rejected spin has no side effects. An accepted spin reserves the stake and stores an immutable result. Every reel receives one symbol from that result. Input is disabled during the animation, and the domain model independently rejects a second begin. Settlement credits the result once and clears the pending transaction.
+A rejected spin has no side effects. An accepted spin reserves the stake or consumes a [free turn](CHERRY_BONUS.md) and stores an immutable result. Every reel receives one symbol from that result. Input is disabled during the animation, and the domain model independently rejects a second begin. Settlement grants three free turns for a paid cherry triple, credits the result once and clears the pending transaction.
 
 ## Why these choices
 

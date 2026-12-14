@@ -13,16 +13,9 @@ The project is prepared locally. **Public GitHub upload is left to you, as reque
 
 ## Publish while preserving the existing commit history
 
-1. Create an **empty public** repository on GitHub, for example `unity-slot-game`. Do not initialize a second README, .gitignore or license there.
-2. Open a terminal in this project folder. It already contains a local `.git` repository with milestone commits.
-3. Replace YOUR-USERNAME and run:
-
-```sh
-git remote add origin https://github.com/YOUR-USERNAME/unity-slot-game.git
-git push -u origin main
-```
-
-If `origin` already exists, inspect it with `git remote -v` before changing it. Authenticate through your normal GitHub flow. Do not paste access tokens into source files or README.
+1. Open a terminal in the working project folder on D drive. It already has a remote named origin. Run `git remote -v` and check that it points to your intended repository.
+2. Review `git status` and `git log --oneline origin/main..main`.
+3. When ready, run `git push -u origin main`. If using a separate copy without a remote, first add your repository with `git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git`.
 
 4. Verify the repository is public by opening its URL in a signed-out/private browser.
 5. Confirm `Build/WebGL/index.html`, its nested Build files, `Assets/Scenes/MainGame.unity`, README and the commits are present.
