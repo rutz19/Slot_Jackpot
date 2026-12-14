@@ -1,5 +1,7 @@
 # Cherry Arcade
 
+**[Play Cherry Arcade in your browser](https://rutz19.github.io/Slot_Jackpot/)**
+
 [Printable project README](Documentation/README.pdf)
 
 A three-reel Unity slot game built around the supplied purple cabinet and symbol artwork. Choose a bet, spin the reels, and match all three **center-line symbols** to win simulated credits.
