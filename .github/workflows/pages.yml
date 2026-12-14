@@ -1,0 +1,40 @@
+name: Publish Cherry Arcade
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Build/WebGL/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check Unity player files
+        run: |
+          cd Build/WebGL
+          for file in index.html Build/WebGL.{data,framework.js,loader.js,wasm}; do
+            test -s "$file" || exit 1
+          done
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: Build/WebGL
+      - uses: actions/deploy-pages@v4
+        id: deployment
