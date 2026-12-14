@@ -53,7 +53,8 @@ namespace Jackpot.Gameplay
             busy=true;
             ClearCelebration();
             view.lastWinText.text="0";
-            view.Message("GOOD LUCK", "The center line decides the win.");
+            if (session.BonusBet > 0) view.Message("FREE SPIN", "No credits deducted.");
+            else view.Message("GOOD LUCK", "Watch the center line.");
             Render(); audioPlayer.Spin();
             StartCoroutine(AnimateSpin(result));
         }
@@ -74,10 +75,13 @@ namespace Jackpot.Gameplay
             if(result.IsWin)
             {
                 foreach(var reel in reels) reel.Highlight(true);
-                view.Message(result.IsJackpot ? "JACKPOT!" : "THREE OF A KIND",$"+{result.Payout:N0} credits  /  {result.Payout/result.Bet}x your bet",true);
+                if (session.AwardedBonus)
+                    view.Message("CHERRY BONUS!", $"+{result.Payout:N0} credits and 3 free spins at {result.Bet} credits", true);
+                else view.Message(result.IsJackpot ? "JACKPOT!" : "THREE OF A KIND",$"+{result.Payout:N0} credits  /  {result.Payout/result.Bet}x your bet",true);
                 audioPlayer.Win(result.IsJackpot);
                 celebrationRoutine=StartCoroutine(Celebrate(result));
             }
+            else if (session.FreeSpins > 0) view.Message("NO MATCH", "Press FREE SPIN to continue the bonus.");
             else if(session.Wallet.Balance<SelectedBet) ShowBalanceHelp();
             else view.Message("NO MATCH THIS TIME", "Three matching center symbols pay. Every spin is independent.");
             Render();
@@ -94,7 +98,7 @@ namespace Jackpot.Gameplay
         }
         private IEnumerator Celebrate(SpinResult result)
         {
-            view.celebrationText.text=result.IsJackpot ? $"JACKPOT   +{result.Payout:N0}" : $"YOU WIN   +{result.Payout:N0}";
+            view.celebrationText.text=session.AwardedBonus ? "3 FREE SPINS!" : result.IsJackpot ? $"JACKPOT   +{result.Payout:N0}" : $"YOU WIN   +{result.Payout:N0}";
             float elapsed=0;
             while(elapsed<2.4f)
             {
@@ -108,6 +112,7 @@ namespace Jackpot.Gameplay
         public void ChangeBet(int delta)
         {
             if(busy || view.resetDialog.activeSelf) return;
+            if (session.FreeSpins > 0) return;
             betIndex=Mathf.Clamp(betIndex+delta,0,configuration.bets.Length-1);
             audioPlayer.Click();
             if(session.Wallet.Balance<SelectedBet) ShowBalanceHelp();
@@ -144,7 +149,7 @@ namespace Jackpot.Gameplay
         private void Render()
         {
             view.Render(session,SelectedBet,busy,betIndex>0,betIndex<configuration.bets.Length-1);
-            WebAccessibility.Announce($"{view.messageText.text}. Credits: {session.Wallet.Balance:N0}. Bet: {SelectedBet}. Last win: {view.lastWinText.text}. {view.detailText.text}");
+            WebAccessibility.Announce($"{view.messageText.text}. Credits: {session.Wallet.Balance:N0}. Bet: {SelectedBet}. Last win: {view.lastWinText.text}. {view.detailText.text} Free spins remaining: {session.FreeSpins}.");
         }
     }
 }

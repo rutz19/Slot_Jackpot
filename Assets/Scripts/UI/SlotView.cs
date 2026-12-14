@@ -7,6 +7,8 @@ namespace Jackpot.UI
     public sealed class SlotView : MonoBehaviour
     {
         public Text balanceText, betText, lastWinText, messageText, detailText, statsText, spinLabel, soundLabel;
+        public Text bonusTitle, bonusDetail;
+        public Image[] bonusLights;
         public Text[] payoutTexts;
         public Button spinButton, lowerBetButton, higherBetButton, soundButton, resetButton, confirmResetButton, cancelResetButton;
         public GameObject resetDialog;
@@ -18,11 +20,16 @@ namespace Jackpot.UI
             balanceText.text=session.Wallet.Balance.ToString("N0");
             betText.text=bet.ToString();
             statsText.text=$"{session.Spins:00} SPINS    /    {session.Wins:00} WINS";
-            spinButton.interactable=!busy && session.Wallet.Balance>=bet;
-            lowerBetButton.interactable=!busy && canLower;
-            higherBetButton.interactable=!busy && canRaise;
+            bool bonus = session.FreeSpins > 0;
+            bonusTitle.text = bonus ? $"FREE SPINS   {session.FreeSpins} / 3" : "CHERRY BONUS";
+            bonusDetail.text = bonus ? $"Bet locked at {session.BonusBet} credits" : "3 cherries on a paid spin earn 3 free spins.";
+            for (int i = 0; i < bonusLights.Length; i++)
+                bonusLights[i].color = i < session.FreeSpins ? new Color(1f,.84f,.36f) : new Color(1f,1f,1f,.24f);
+            spinButton.interactable = !busy && (bonus || session.Wallet.Balance >= bet);
+            lowerBetButton.interactable=!busy && !bonus && canLower;
+            higherBetButton.interactable=!busy && !bonus && canRaise;
             resetButton.interactable=!busy;
-            spinLabel.text=busy ? "SPINNING..." : "SPIN";
+            spinLabel.text=busy ? "SPINNING..." : bonus ? "FREE SPIN" : "SPIN";
         }
         public void Message(string title,string detail,bool win=false)
         {

@@ -64,6 +64,20 @@ namespace Jackpot.Tests
                 Assert.Less(Quaternion.Angle(Quaternion.identity,view.lever.localRotation),.001f);
                 Assert.AreEqual(1,manager.Session.Spins);Assert.AreEqual(1,manager.Session.Wins);
                 Assert.IsTrue(view.spinButton.interactable);
+                if (symbol == (int)SymbolId.Cherry)
+                {
+                    Assert.AreEqual("FREE SPIN", view.spinLabel.text);
+                    Assert.IsFalse(view.higherBetButton.interactable);
+                    manager.ChangeBet(1);
+                    Assert.AreEqual(10, manager.SelectedBet);
+                    manager.RequestSpin();
+                    Assert.AreEqual(1050, manager.Session.Wallet.Balance);
+                    yield return new WaitUntil(() => !manager.IsBusy);
+                    Assert.AreEqual(2, manager.Session.FreeSpins);
+                    Assert.AreEqual(1110, manager.Session.Wallet.Balance);
+                    manager.ResetSession();
+                    Assert.AreEqual(0, manager.Session.FreeSpins);
+                }
             }
             LogAssert.NoUnexpectedReceived();
         }
