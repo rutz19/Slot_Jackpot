@@ -1,0 +1,150 @@
+using System.Collections;
+using Jackpot.Audio;
+using Jackpot.Core;
+using Jackpot.Reels;
+using Jackpot.UI;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+namespace Jackpot.Gameplay
+{
+    /// <summary>Coordinates input, the domain session and presentation; never calculates odds.</summary>
+    public sealed class SlotMachineManager : MonoBehaviour
+    {
+        [SerializeField] private SlotConfiguration configuration;
+        [SerializeField] private ReelController[] reels;
+        [SerializeField] private SlotView view;
+        [SerializeField] private SlotAudio audioPlayer;
+        private SlotSession session;
+        private int betIndex;
+        private bool busy;
+        private Coroutine celebrationRoutine;
+        public SlotSession Session => session;
+        public bool IsBusy => busy;
+        public int SelectedBet => configuration.bets[betIndex];
+        public void Configure(SlotConfiguration config, ReelController[] reelViews, SlotView slotView, SlotAudio audio)
+        { configuration=config; reels=reelViews; view=slotView; audioPlayer=audio; }
+        private void Start()
+        {
+            Application.targetFrameRate=60;
+            configuration.Validate();
+            view.spinButton.onClick.AddListener(RequestSpin);
+            view.lowerBetButton.onClick.AddListener(() => ChangeBet(-1));
+            view.higherBetButton.onClick.AddListener(() => ChangeBet(1));
+            view.soundButton.onClick.AddListener(ToggleSound);
+            view.resetButton.onClick.AddListener(() => { audioPlayer.Click(); OpenReset(true); });
+            view.cancelResetButton.onClick.AddListener(() => { audioPlayer.Click(); OpenReset(false); });
+            view.confirmResetButton.onClick.AddListener(() => { audioPlayer.Click(); ResetSession(); });
+            view.SetPayoutTable(configuration.CreatePayoutTable());
+            ResetSession();
+        }
+        private void Update()
+        {
+            // UI keyboard navigation remains native. Clear selection after shortcuts to avoid double submit.
+            if (Input.GetKeyDown(KeyCode.Space) && !view.resetDialog.activeSelf)
+            { EventSystem.current?.SetSelectedGameObject(null); RequestSpin(); }
+            if (Input.GetKeyDown(KeyCode.Escape)) OpenReset(false);
+        }
+        public void RequestSpin()
+        {
+            if (busy || view.resetDialog.activeSelf) return;
+            if (!session.TryBeginSpin(SelectedBet,out SpinResult result))
+            { ShowBalanceHelp(); return; }
+            busy=true;
+            ClearCelebration();
+            view.lastWinText.text="0";
+            view.Message("GOOD LUCK", "The center line decides the win.");
+            Render(); audioPlayer.Spin();
+            StartCoroutine(AnimateSpin(result));
+        }
+        private IEnumerator AnimateSpin(SpinResult result)
+        {
+            for (int i=0;i<reels.Length;i++) StartCoroutine(AnimateReel(i,result.At(i)));
+            yield return null; // Allow every nested reel coroutine to enter its spinning state.
+            float leverTime=0;
+            while (AnyReelSpinning())
+            {
+                leverTime+=Time.unscaledDeltaTime;
+                view.lever.localRotation=Quaternion.Euler(0,0,22f*Mathf.Sin(Mathf.Clamp01(leverTime/0.8f)*Mathf.PI));
+                yield return null;
+            }
+            view.lever.localRotation=Quaternion.identity;
+            session.SettleSpin(); busy=false;
+            view.lastWinText.text=result.Payout.ToString("N0");
+            if(result.IsWin)
+            {
+                foreach(var reel in reels) reel.Highlight(true);
+                view.Message(result.IsJackpot ? "JACKPOT!" : "THREE OF A KIND",$"+{result.Payout:N0} credits  /  {result.Payout/result.Bet}x your bet",true);
+                audioPlayer.Win(result.IsJackpot);
+                celebrationRoutine=StartCoroutine(Celebrate(result));
+            }
+            else if(session.Wallet.Balance<SelectedBet) ShowBalanceHelp();
+            else view.Message("NO MATCH THIS TIME", "Three matching center symbols pay. Every spin is independent.");
+            Render();
+        }
+        private IEnumerator AnimateReel(int index,SymbolId target)
+        {
+            yield return reels[index].SpinTo(target,configuration.spinDuration+index*configuration.reelStopInterval,index);
+            audioPlayer.StopReel();
+        }
+        private bool AnyReelSpinning()
+        {
+            foreach(var reel in reels) if(reel.IsSpinning) return true;
+            return false;
+        }
+        private IEnumerator Celebrate(SpinResult result)
+        {
+            view.celebrationText.text=result.IsJackpot ? $"JACKPOT   +{result.Payout:N0}" : $"YOU WIN   +{result.Payout:N0}";
+            float elapsed=0;
+            while(elapsed<2.4f)
+            {
+                elapsed+=Time.unscaledDeltaTime;
+                view.celebration.alpha=Mathf.Min(elapsed*5,(2.4f-elapsed)*2);
+                view.celebration.transform.localScale=Vector3.one*(1+0.025f*Mathf.Sin(elapsed*10));
+                yield return null;
+            }
+            view.celebration.alpha=0; celebrationRoutine=null;
+        }
+        public void ChangeBet(int delta)
+        {
+            if(busy || view.resetDialog.activeSelf) return;
+            betIndex=Mathf.Clamp(betIndex+delta,0,configuration.bets.Length-1);
+            audioPlayer.Click();
+            if(session.Wallet.Balance<SelectedBet) ShowBalanceHelp();
+            else view.Message("READY TO SPIN", "Match all three symbols on the center line.");
+            Render();
+        }
+        private void ShowBalanceHelp()
+        {
+            bool canAffordMinimum=session.Wallet.Balance>=configuration.bets[0];
+            view.Message("NOT ENOUGH CREDITS",canAffordMinimum ? "Choose a lower bet to keep playing." : "Select NEW SESSION to refill your practice credits.");
+        }
+        private void ToggleSound() { audioPlayer.ToggleMute(); view.soundLabel.text=audioPlayer.Muted ? "SOUND OFF" : "SOUND ON"; audioPlayer.Click(); }
+        private void OpenReset(bool open)
+        {
+            if(busy && open) return;
+            view.resetDialog.SetActive(open);
+            EventSystem.current?.SetSelectedGameObject(open ? view.cancelResetButton.gameObject : null);
+        }
+        public void ResetSession()
+        {
+            if(busy) return;
+            session=new SlotSession(configuration.startingCredits,new SystemRandomSource(),configuration.CreatePayoutTable());
+            betIndex=0; ClearCelebration();
+            for(int i=0;i<reels.Length;i++) reels[i].Initialize(configuration.symbols,(SymbolId)(i+1));
+            view.lastWinText.text="0"; OpenReset(false);
+            view.Message("READY TO SPIN", "Match all three symbols on the center line."); Render();
+        }
+        private void ClearCelebration()
+        {
+            if(celebrationRoutine!=null) StopCoroutine(celebrationRoutine);
+            celebrationRoutine=null; view.celebration.alpha=0;
+            foreach(var reel in reels) reel.Highlight(false);
+        }
+        private void Render()
+        {
+            view.Render(session,SelectedBet,busy,betIndex>0,betIndex<configuration.bets.Length-1);
+            WebAccessibility.Announce($"{view.messageText.text}. Credits: {session.Wallet.Balance:N0}. Bet: {SelectedBet}. Last win: {view.lastWinText.text}. {view.detailText.text}");
+        }
+    }
+}

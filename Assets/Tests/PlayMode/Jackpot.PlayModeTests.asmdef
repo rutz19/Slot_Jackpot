@@ -1,0 +1,1 @@
+{"name": "Jackpot.PlayModeTests", "references": ["Jackpot.Core", "Jackpot.Runtime", "Unity.ugui"], "optionalUnityReferences": ["TestAssemblies"]}

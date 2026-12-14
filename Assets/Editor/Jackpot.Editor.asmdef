@@ -1,0 +1,1 @@
+{"name": "Jackpot.Editor", "references": ["Jackpot.Core", "Jackpot.Runtime", "Unity.ugui"], "includePlatforms": ["Editor"]}

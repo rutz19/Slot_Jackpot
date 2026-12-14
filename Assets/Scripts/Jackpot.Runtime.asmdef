@@ -1,0 +1,1 @@
+{"name": "Jackpot.Runtime", "rootNamespace": "Jackpot", "references": ["Jackpot.Core", "Unity.ugui"]}

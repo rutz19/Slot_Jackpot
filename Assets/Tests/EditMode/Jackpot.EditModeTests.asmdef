@@ -1,0 +1,1 @@
+{"name": "Jackpot.EditModeTests", "references": ["Jackpot.Core", "Jackpot.Runtime"], "includePlatforms": ["Editor"], "optionalUnityReferences": ["TestAssemblies"]}
