@@ -46,6 +46,38 @@ namespace Jackpot.Tests
             Assert.Throws<InvalidOperationException>(() => session.SettleSpin());
             Assert.AreEqual(340, session.Wallet.Balance);
         }
+        [Test] public void CherryRoundLocksStakeAndEndsAfterThreeFreeWins()
+        {
+            var game = new SlotSession(25, new FixedRandom(1), new PayoutTable());
+            Assert.IsTrue(game.TryBeginSpin(25, out _));
+            game.SettleSpin();
+            Assert.IsTrue(game.AwardedBonus);
+            for (int remaining = 3; remaining > 0; remaining--)
+            {
+                Assert.AreEqual(remaining, game.FreeSpins);
+                Assert.IsFalse(game.TryBeginSpin(100, out _));
+                int balance = game.Wallet.Balance;
+                Assert.IsTrue(game.TryBeginSpin(25, out _));
+                Assert.IsFalse(game.TryBeginSpin(25, out _));
+                Assert.AreEqual(balance, game.Wallet.Balance);
+                game.SettleSpin();
+                Assert.IsFalse(game.AwardedBonus);
+                Assert.AreEqual(balance + 150, game.Wallet.Balance);
+            }
+            Assert.AreEqual(0, game.FreeSpins);
+            Assert.IsTrue(game.TryBeginSpin(10, out _));
+            Assert.AreEqual(590, game.Wallet.Balance);
+        }
+
+        [Test] public void ACherryPairNeverTriggersFreeSpins()
+        {
+            var game = new SlotSession(10, new FixedRandom(1,1,2), new PayoutTable());
+            game.TryBeginSpin(10, out _);
+            game.SettleSpin();
+            Assert.AreEqual(0, game.FreeSpins);
+            Assert.IsFalse(game.TryBeginSpin(10, out _));
+        }
+
         [Test] public void InsufficientFundsDoNotStartOrDeduct()
         {
             var session = new SlotSession(9, new FixedRandom(1), new PayoutTable());
