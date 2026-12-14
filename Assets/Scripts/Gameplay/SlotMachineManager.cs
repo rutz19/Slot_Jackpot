@@ -39,25 +39,52 @@ namespace Jackpot.Gameplay
             ResetSession();
         }
 #if UNITY_EDITOR
-        // Only the preview session's first three symbols are scripted.
-        private sealed class CherryPreview : IRandomSource
+        public enum Demo { Jackpot, CherryRound, Bells, Bars, Mixed, LowCredits, LastBet }
+
+        // Feed three symbol IDs and a keep-line ticket for each scripted turn.
+        private sealed class PreviewRandom : IRandomSource
         {
-            private int remaining = 3;
+            private readonly int[] draws;
+            private int cursor;
             private readonly SystemRandomSource normal = new SystemRandomSource();
-            public int Next(int maximum)
-            {
-                if (remaining == 0) return normal.Next(maximum);
-                remaining--;
-                return (int)SymbolId.Cherry;
-            }
+            public PreviewRandom(params int[] draws) { this.draws = draws; }
+            public int Next(int maximum) => cursor < draws.Length ? draws[cursor++] : normal.Next(maximum);
         }
 
-        public void PreviewCherryBonus()
+        public void PreviewCherryBonus() => RunDemo(Demo.CherryRound);
+
+        public void RunDemo(Demo demo)
         {
             if (!Application.isPlaying || busy || session == null) return;
             ResetSession();
-            session = new SlotSession(configuration.startingCredits, new CherryPreview(),
-                configuration.CreatePayoutTable());
+            int credits = configuration.startingCredits;
+            PreviewRandom random;
+            switch (demo)
+            {
+                case Demo.Jackpot: random = new PreviewRandom(0,0,0,0); break;
+                case Demo.CherryRound:
+                    random = new PreviewRandom(1,1,1,0, 0,1,2,0, 2,2,2,0, 1,1,1,0);
+                    break;
+                case Demo.Bells: random = new PreviewRandom(2,2,2,0); break;
+                case Demo.Bars: random = new PreviewRandom(3,3,3,0); break;
+                case Demo.LowCredits:
+                    credits = configuration.bets[0];
+                    betIndex = configuration.bets.Length - 1;
+                    random = new PreviewRandom();
+                    break;
+                case Demo.LastBet:
+                    credits = configuration.bets[0];
+                    random = new PreviewRandom(0,1,2,0);
+                    break;
+                default: random = new PreviewRandom(1,1,2,0); break;
+            }
+            session = new SlotSession(credits, random, configuration.CreatePayoutTable());
+            if (demo == Demo.LowCredits)
+            {
+                ShowBalanceHelp();
+                Render();
+                return;
+            }
             RequestSpin();
         }
 #endif

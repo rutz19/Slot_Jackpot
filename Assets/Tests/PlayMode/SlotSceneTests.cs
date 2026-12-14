@@ -89,6 +89,34 @@ namespace Jackpot.Tests
             Assert.AreEqual(3, manager.Session.FreeSpins);
             Assert.AreEqual(1030, manager.Session.Wallet.Balance);
             Assert.AreEqual("FREE SPIN", view.spinLabel.text);
+            foreach (int expected in new[] {1030,1080,1120})
+            {
+                manager.RequestSpin();
+                yield return new WaitUntil(() => !manager.IsBusy);
+                Assert.AreEqual(expected, manager.Session.Wallet.Balance);
+            }
+            Assert.AreEqual(0, manager.Session.FreeSpins);
+            Assert.AreEqual("SPIN", view.spinLabel.text);
+        }
+
+        [UnityTest] public IEnumerator DemoScenariosUseTheNormalSettlementPath()
+        {
+            var cases = new[] {SlotMachineManager.Demo.Jackpot, SlotMachineManager.Demo.Bells,
+                SlotMachineManager.Demo.Bars, SlotMachineManager.Demo.Mixed, SlotMachineManager.Demo.LastBet};
+            int[] balances = {1110,1040,1050,990,0};
+            for (int i=0; i<cases.Length; i++)
+            {
+                manager.RunDemo(cases[i]);
+                yield return new WaitUntil(() => !manager.IsBusy);
+                Assert.AreEqual(balances[i], manager.Session.Wallet.Balance);
+            }
+            Assert.IsFalse(view.spinButton.interactable);
+            manager.RunDemo(SlotMachineManager.Demo.LowCredits);
+            Assert.IsFalse(view.spinButton.interactable);
+            manager.ChangeBet(-3);
+            Assert.IsTrue(view.spinButton.interactable);
+            manager.ResetSession();
+            Assert.AreEqual(1000, manager.Session.Wallet.Balance);
         }
 #endif
         [UnityTest] public IEnumerator BetBoundsMuteAndResetRemainConsistent()

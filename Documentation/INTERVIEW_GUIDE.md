@@ -2,6 +2,8 @@
 
 Use this as a study guide. Explain the actual code in your own words, and be honest about assistance used.
 
+In Unity Play mode, open **Jackpot > Demo Controls**. Every scenario starts a fresh session. Choose a jackpot, bells, bars, a pair, low credits, the last bet or the Cherry round. Use **Play next free spin** three times for a loss, bells and cherries. Select **Return to normal play** to reset. Scripted demonstrations are excluded from WebGL.
+
 ## A two-minute demo
 
 1. Show the center payline and payout table; explain that only three matching middle symbols win.

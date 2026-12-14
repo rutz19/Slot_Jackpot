@@ -26,7 +26,7 @@ These are illustrative outcomes. The next paid spin costs the selected bet again
 
 ## Demonstrate the bonus reliably
 
-In Unity, open **Window > General > Test Runner**. Select **PlayMode** and run **AllSymbolsLandExactlyAndPayWithLockedControls**. Watch the Game view. The second test outcome is three cherries. The test runs one free spin, verifies the credits and remaining turns, and resets. In **EditMode**, run **CherryRoundLocksStakeAndEndsAfterThreeFreeWins** for the full cycle. In Unity, open MainGame, press Play and choose **Jackpot > Preview Cherry Bonus (resets session)** when idle. This resets practice credits and scripts one triple cherry. Subsequent spins use normal odds. This preview is excluded from WebGL.
+In Unity, open **Window > General > Test Runner**. Select **PlayMode** and run **AllSymbolsLandExactlyAndPayWithLockedControls**. Watch the Game view. The second test outcome is three cherries. The test runs one free spin, verifies the credits and remaining turns, and resets. In **EditMode**, run **CherryRoundLocksStakeAndEndsAfterThreeFreeWins** for the full cycle. In Unity Play mode, open **Jackpot > Demo Controls**. Every scenario starts a fresh session. Choose a jackpot, bells, bars, a pair, low credits, the last bet or the Cherry round. Use **Play next free spin** three times for a loss, bells and cherries. Select **Return to normal play** to reset. Scripted demonstrations are excluded from WebGL.
 
 ## Odds
 

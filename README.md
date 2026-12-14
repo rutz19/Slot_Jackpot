@@ -1,5 +1,7 @@
 # Cherry Arcade
 
+[Printable project README](Documentation/README.pdf)
+
 A three-reel Unity slot game built around the supplied purple cabinet and symbol artwork. Choose a bet, spin the reels, and match all three **center-line symbols** to win simulated credits.
 
 **Unity:** 6000.7.0f1 | **Rendering:** Built-in + uGUI | **Target:** WebGL | **Scene:** `Assets/Scenes/MainGame.unity`
@@ -26,7 +28,7 @@ Three cherries on a paid center line pay **4x** and unlock **three free spins**.
 
 At a bet of 10, starting from 1,000, three cherries leave 1,030 credits after the 10-credit cost and 40-credit award. The three free spins then cost zero. A confirmed reset clears unused turns.
 
-In Unity, open MainGame, press Play and choose **Jackpot > Preview Cherry Bonus (resets session)** when idle. This resets practice credits and scripts one triple cherry. Subsequent spins use normal odds. This preview is excluded from WebGL.
+In Unity Play mode, open **Jackpot > Demo Controls**. Every scenario starts a fresh session. Choose a jackpot, bells, bars, a pair, low credits, the last bet or the Cherry round. Use **Play next free spin** three times for a loss, bells and cherries. Select **Return to normal play** to reset. Scripted demonstrations are excluded from WebGL.
 
 ## Controls and rules
 
